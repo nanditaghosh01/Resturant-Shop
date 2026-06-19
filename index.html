@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ember & Gold – A Michelin-star dining experience in the heart of the city. Reserve your table tonight." />
+  <title>Ember & Gold | Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Ember <span>&</span> Gold</div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-text">Curating your experience…</div>
+    </div>
+  </div>
+
+  <!-- Ambient Particles -->
+  <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Ember <span>&</span> Gold</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#specials" class="nav-link">Specials</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#reservation" class="nav-link">Reservation</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-reserve-btn magnetic-btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve Table</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" class="mobile-link">Home</a></li>
+      <li><a href="#menu" class="mobile-link">Menu</a></li>
+      <li><a href="#specials" class="mobile-link">Specials</a></li>
+      <li><a href="#gallery" class="mobile-link">Gallery</a></li>
+      <li><a href="#reservation" class="mobile-link">Reservation</a></li>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-container">
+      <div class="hero-left reveal-left">
+        <p class="hero-eyebrow">✦ Michelin-Star Experience</p>
+        <h1 class="hero-title">Where Fire Meets <em>Flavour</em></h1>
+        <p class="hero-desc">Every plate is a canvas. Every meal, a memory. Discover a culinary journey crafted with seasonal ingredients, open-flame technique, and two decades of artistry.</p>
+        <div class="hero-cta">
+          <button class="btn-primary magnetic-btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">
+            <span>Book a Table</span>
+          </button>
+          <button class="btn-ghost magnetic-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            <span>Explore Menu</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Years of Excellence</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">★★★</span>
+            <span class="stat-label">Michelin Stars</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">40k+</span>
+            <span class="stat-label">Happy Guests</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right reveal-right">
+        <div class="hero-image-wrap" id="heroImageWrap">
+          <div class="hero-ring hero-ring-1"></div>
+          <div class="hero-ring hero-ring-2"></div>
+          <div class="hero-image-frame">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=90" alt="Signature Ember Burger" class="hero-img" loading="eager" />
+          </div>
+          <div class="hero-badge glass-card">
+            <span class="badge-star">★</span>
+            <div>
+              <div class="badge-title">Chef's Pick</div>
+              <div class="badge-sub">Tonight's Special</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Featured Dishes -->
+  <section class="dishes" id="specials">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">✦ Curated for You</p>
+        <h2 class="section-title">Featured <em>Dishes</em></h2>
+        <p class="section-sub">Each dish is a dialogue between tradition and innovation — slow-cooked, fire-kissed, and plated with intention.</p>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card glass-card reveal-up" data-delay="0">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=85" alt="Truffle Pasta" loading="lazy" />
+            <div class="dish-overlay"></div>
+            <div class="dish-badge">Chef's Special</div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-meta"><span class="dish-category">Pasta</span><span class="dish-rating">★ 4.9</span></div>
+            <h3 class="dish-name">Black Truffle Tagliolini</h3>
+            <p class="dish-desc">Hand-rolled pasta, aged Parmesan, 24-hour truffle infusion, crisp sage.</p>
+            <div class="dish-footer"><span class="dish-price">₹2,800</span><button class="dish-btn magnetic-btn">Add to Order</button></div>
+          </div>
+        </div>
+        <div class="dish-card glass-card reveal-up" data-delay="100">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=85" alt="Wagyu Burger" loading="lazy" />
+            <div class="dish-overlay"></div>
+            <div class="dish-badge">Bestseller</div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-meta"><span class="dish-category">Burgers</span><span class="dish-rating">★ 5.0</span></div>
+            <h3 class="dish-name">Wagyu Ember Burger</h3>
+            <p class="dish-desc">A5 Wagyu patty, smoked gouda, caramelised onion jam, brioche bun.</p>
+            <div class="dish-footer"><span class="dish-price">₹3,500</span><button class="dish-btn magnetic-btn">Add to Order</button></div>
+          </div>
+        </div>
+        <div class="dish-card glass-card reveal-up" data-delay="200">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=85" alt="Wood-fired Pizza" loading="lazy" />
+            <div class="dish-overlay"></div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-meta"><span class="dish-category">Pizza</span><span class="dish-rating">★ 4.8</span></div>
+            <h3 class="dish-name">Burrata & Fig Pizza</h3>
+            <p class="dish-desc">Wood-fired sourdough base, fresh burrata, caramelised figs, prosciutto, honey.</p>
+            <div class="dish-footer"><span class="dish-price">₹2,200</span><button class="dish-btn magnetic-btn">Add to Order</button></div>
+          </div>
+        </div>
+        <div class="dish-card glass-card reveal-up" data-delay="300">
+          <div class="dish-img-wrap">
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=85" alt="Chocolate Fondant" loading="lazy" />
+            <div class="dish-overlay"></div>
+          </div>
+          <div class="dish-body">
+            <div class="dish-meta"><span class="dish-category">Desserts</span><span class="dish-rating">★ 4.9</span></div>
+            <h3 class="dish-name">Dark Chocolate Fondant</h3>
+            <p class="dish-desc">70% Valrhona ganache centre, Tahitian vanilla gelato, gold flake finish.</p>
+            <div class="dish-footer"><span class="dish-price">₹1,400</span><button class="dish-btn magnetic-btn">Add to Order</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chef Section -->
+  <section class="chef" id="about">
+    <div class="section-container">
+      <div class="chef-grid">
+        <div class="chef-left reveal-left">
+          <p class="section-eyebrow">✦ The Craft Behind the Plate</p>
+          <h2 class="section-title">Chef <em>Arjun Mehra</em></h2>
+          <p class="chef-quote">"I don't cook food. I tell stories — one plate at a time."</p>
+          <p class="chef-bio">Trained at Le Cordon Bleu Paris and mentored under three Michelin-starred chefs, Arjun brings 18 years of mastery to every flame. His philosophy: reverence for the ingredient, precision in the fire, and love in the finish.</p>
+          <ul class="chef-awards">
+            <li>🏆 Asia's 50 Best Restaurants – 2022, 2023, 2024</li>
+            <li>🌟 Three Michelin Stars – Consecutive 6 years</li>
+            <li>👨‍🍳 James Beard Award Nominee – 2021</li>
+          </ul>
+          <button class="btn-primary magnetic-btn" style="margin-top:2rem">Meet the Team</button>
+        </div>
+        <div class="chef-right reveal-right">
+          <div class="chef-image-wrap">
+            <div class="chef-ring-outer"></div>
+            <div class="chef-img-circle">
+              <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=85" alt="Chef Arjun Mehra" loading="lazy" />
+            </div>
+            <div class="chef-floating-badge glass-card">
+              <span>18+</span>
+              <small>Years Mastery</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Showcase -->
+  <section class="menu-showcase" id="menu">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">✦ Our Menu</p>
+        <h2 class="section-title">Every Craving, <em>Crafted</em></h2>
+      </div>
+      <div class="menu-tabs reveal-up">
+        <button class="menu-tab active" data-cat="burgers">Burgers</button>
+        <button class="menu-tab" data-cat="pizza">Pizza</button>
+        <button class="menu-tab" data-cat="pasta">Pasta</button>
+        <button class="menu-tab" data-cat="desserts">Desserts</button>
+        <button class="menu-tab" data-cat="drinks">Drinks</button>
+      </div>
+      <div class="menu-items" id="menuItems">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">✦ The Visual Feast</p>
+        <h2 class="section-title">From Our <em>Kitchen</em></h2>
+      </div>
+      <div class="gallery-grid reveal-up">
+        <div class="gallery-item gallery-tall">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBsaqavg-4u6oooNXScgTa7_Wv3Lb9sxvpotCm7PTf8g&s=10" alt="Fine dining plating" loading="lazy" />
+          <div class="gallery-overlay"><span>Artful Plating</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=85" alt="Restaurant ambience" loading="lazy" />
+          <div class="gallery-overlay"><span>Warm Ambience</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=85" alt="Fresh ingredients" loading="lazy" />
+          <div class="gallery-overlay"><span>Farm to Table</span></div>
+        </div>
+        <div class="gallery-item gallery-wide">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=85" alt="Gourmet meal" loading="lazy" />
+          <div class="gallery-overlay"><span>The Main Event</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=85" alt="Dessert closeup" loading="lazy" />
+          <div class="gallery-overlay"><span>Sweet Endings</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNQwvYBD85Vc-cCFewrdEbNshDif9i9uQcpGLB5I3ddHk9fbCfm8YuEXlP&s=10" alt="Chef in action" loading="lazy" />
+          <div class="gallery-overlay"><span>The Craft</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80" alt="Grilled Steak">
+          <div class="gallery-overlay">
+            <span>Signature Steak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="stats-section">
+    <div class="section-container">
+      <div class="stats-grid">
+        <div class="stat-card glass-card reveal-up" data-delay="0">
+          <div class="stat-icon">🍽️</div>
+          <div class="stat-count" data-target="42000">0</div>
+          <div class="stat-label">Guests Served</div>
+        </div>
+        <div class="stat-card glass-card reveal-up" data-delay="100">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-count" data-target="120">0</div>
+          <div class="stat-label">Dishes on Menu</div>
+        </div>
+        <div class="stat-card glass-card reveal-up" data-delay="200">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-count" data-target="12">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-card glass-card reveal-up" data-delay="300">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-count" data-target="98">0</div>
+          <div class="stat-label">% Positive Reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="section-container">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">✦ Voices of Our Guests</p>
+        <h2 class="section-title">What They <em>Say</em></h2>
+      </div>
+      <div class="testimonials-track-wrap reveal-up">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"An extraordinary evening. The Wagyu burger defies all logic — I've eaten at 40+ Michelin restaurants and this was a defining moment."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">R</div>
+              <div><strong>Riya Chatterjee</strong><small>Food Critic, The Telegraph</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The ambience alone is worth the visit. The glass and candlelight, combined with flavours that sing — perfection, truly."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">A</div>
+              <div><strong>Aryan Bose</strong><small>Travel & Food Blogger</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Every course felt like a work of art. The balance of flavours and presentation exceeded every expectation."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">S</div>
+              <div><strong>Sneha Roy</strong><small>Food Critic</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"A hidden gem that rivals some of the finest dining experiences I've had around the world."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">R</div>
+              <div><strong>Rahul Sen</strong><small>Business Executive</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The chef's tasting menu was unforgettable. Every bite told a story of passion and craftsmanship."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">M</div>
+              <div><strong>Meera Kapoor</strong><small>Travel Writer</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Impeccable service, elegant interiors, and dishes that leave a lasting impression. Highly recommended."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">D</div>
+              <div><strong>Dev Malhotra</strong><small>Restaurant Reviewer</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"From the first welcome to the final dessert, every detail was thoughtfully curated and beautifully executed."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">P</div>
+              <div><strong>Priya Chatterjee</strong><small>Lifestyle Blogger</small></div>
+          </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The atmosphere is warm yet luxurious. It's the kind of place that turns dinner into a memorable occasion."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">K</div>
+              <div><strong>Karan Gupta</strong><small>Entrepreneur</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Fresh ingredients, creative flavours, and flawless presentation. A true celebration of fine dining."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">N</div>
+              <div><strong>Neha Dutta</strong><small>Food Enthusiast</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"One of the best culinary experiences I've enjoyed this year. The signature dishes are absolutely exceptional."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">T</div>
+              <div><strong>Tanmay Ghosh</strong><small>Travel Photographer</small></div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"An extraordinary blend of elegance, comfort, and flavour. This restaurant sets a new standard for hospitality."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">I</div>
+              <div><strong>Ishita Banerjee</strong><small>Luxury Lifestyle Editor</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"We celebrated our anniversary here. Chef Arjun personally visited our table. The truffle tagliolini was out of this world."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">S</div>
+              <div><strong>Smita & Rohan Kapoor</strong><small>Loyal Guests since 2018</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Every single dish tells a story. The plating is museum-worthy. I left feeling like I experienced art, not just a meal."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">P</div>
+              <div><strong>Priya Nair</strong><small>Gourmet Club, Mumbai</small></div>
+            </div>
+          </div>
+          <div class="testimonial-card glass-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The dark chocolate fondant is a religious experience. I drove 200km just to have it again. Worth every kilometre."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">K</div>
+              <div><strong>Kabir Sharma</strong><small>Instagram: @kabireats</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-controls">
+          <button class="testi-btn" id="testiPrev" aria-label="Previous">‹</button>
+          <div class="testi-dots" id="testiDots"></div>
+          <button class="testi-btn" id="testiNext" aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section class="reservation" id="reservation">
+    <div class="section-container">
+      <div class="reservation-grid">
+        <div class="reservation-left reveal-left">
+          <p class="section-eyebrow">✦ Secure Your Seat</p>
+          <h2 class="section-title">Reserve Your <em>Table</em></h2>
+          <p class="res-desc">An experience worth planning for. Tables for parties of 2 to 20. Private dining rooms available on request.</p>
+          <div class="res-info">
+            <div class="res-info-item">
+              <span class="res-icon">🕐</span>
+              <div><strong>Hours</strong><small>Tue–Sun: 12pm – 11pm</small></div>
+            </div>
+            <div class="res-info-item">
+              <span class="res-icon">📍</span>
+              <div><strong>Location</strong><small>42 Park Street, Kolkata 700016</small></div>
+            </div>
+            <div class="res-info-item">
+              <span class="res-icon">📞</span>
+              <div><strong>Phone</strong><small>+91 98765 43210</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="reservation-right reveal-right">
+          <div class="res-form-wrap glass-card">
+            <h3 class="form-title">Make a Reservation</h3>
+            <div class="res-form" id="resForm">
+              <div class="form-group">
+                <input type="text" id="resName" class="form-input" placeholder=" " required />
+                <label class="form-label" for="resName">Full Name</label>
+              </div>
+              <div class="form-group">
+                <input type="email" id="resEmail" class="form-input" placeholder=" " required />
+                <label class="form-label" for="resEmail">Email Address</label>
+              </div>
+              <div class="form-group">
+                <input type="tel" id="resPhone" class="form-input" placeholder=" " />
+                <label class="form-label" for="resPhone">Phone Number</label>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <select id="resGuests" class="form-input form-select" required>
+                    <option value="" disabled selected></option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4 Guests</option>
+                    <option>5+ Guests</option>
+                  </select>
+                  <label class="form-label" for="resGuests">Guests</label>
+                </div>
+                <div class="form-group">
+                  <input type="date" id="resDate" class="form-input" placeholder=" " required />
+                  <label class="form-label" for="resDate">Date</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <select id="resTime" class="form-input form-select" required>
+                  <option value="" disabled selected></option>
+                  <option>12:00 PM</option>
+                  <option>1:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>7:00 PM</option>
+                  <option>8:00 PM</option>
+                  <option>9:00 PM</option>
+                  <option>10:00 PM</option>
+                </select>
+                <label class="form-label" for="resTime">Time</label>
+              </div>
+              <button class="btn-primary full-btn magnetic-btn" id="resSubmit" type="button">
+                <span>Confirm Reservation</span>
+              </button>
+            </div>
+            <div class="res-success" id="resSuccess" style="display:none">
+              <div class="success-icon">✦</div>
+              <h4>Your table is reserved!</h4>
+              <p>We'll reach out within 30 minutes to confirm your booking. We can't wait to welcome you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-glow"></div>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">Ember <span>&</span> Gold</div>
+          <p class="footer-tagline">Where fire meets flavour. Where every meal becomes a memory worth cherishing.</p>
+          <div class="footer-social">
+            <a href="https://github.com/nanditaghosh01" target="_blank" rel="noopener noreferrer" class="social-link magnetic-btn" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/nandita-ghosh-828a96327" target="_blank" rel="noopener noreferrer" class="social-link magnetic-btn" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://nanditaghosh632@gmail.com" class="social-link magnetic-btn" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reservation">Reservation</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+917063019482">+91 70630 19482</a></li>
+            <li><a href="https://nanditaghosh632@gmail.com">nanditaghosh632@gmail.com</a></li>
+            <li><span>42 Park Street, Kolkata 700016</span></li>
+            <li><span>Tue–Sun: 12pm – 11pm</span></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Stay in the Know</h4>
+          <p>Seasonal menus, exclusive events, and chef's notes — delivered to your inbox.</p>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address" class="newsletter-email" id="newsletterEmail" />
+            <button class="newsletter-btn magnetic-btn" id="newsletterBtn">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Nandita Ghosh. All Rights Reserved.</p>
+        <p class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top glass-card" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
